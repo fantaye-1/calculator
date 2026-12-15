@@ -20,13 +20,15 @@ mvn package
 java -jar target/calculator-1.0.0-SNAPSHOT.jar
 ```
 
-Type one expression per line, with spaces around the operator:
+Type one expression per line. Spaces around the operator are optional:
 
 ```
 3 + 4
 7
-5 / 2
+5/2
 2.5
+-2*-3
+6
 1 / 0
 Error: Cannot divide by zero
 quit
