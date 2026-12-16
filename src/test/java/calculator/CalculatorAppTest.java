@@ -21,11 +21,34 @@ class CalculatorAppTest {
     }
 
     @Test
+    void evaluatesExpressionsWithoutSpaces() {
+        assertEquals("7", app.evaluate("3+4"));
+        assertEquals("-1", app.evaluate("3-4"));
+        assertEquals("6", app.evaluate("-2*-3"));
+        assertEquals("12", app.evaluate("3x4"));
+        assertEquals("2.5", app.evaluate("5/2"));
+        assertEquals("0.75", app.evaluate(".5 + .25"));
+        assertEquals("1500", app.evaluate("1.5e3*1"));
+        assertEquals("100001", app.evaluate("1e+5+1"));
+        assertEquals("Error: Cannot divide by zero", app.evaluate("1/0"));
+    }
+
+    @Test
+    void rejectsNumbersThatAreNotPlainDecimals() {
+        assertEquals("Error: not a number", app.evaluate("NaN + 1"));
+        assertEquals("Error: not a number", app.evaluate("Infinity - 1"));
+        assertEquals("Error: not a number", app.evaluate("1d + 1"));
+        assertEquals("Error: not a number", app.evaluate("0x10 + 1"));
+    }
+
+    @Test
     void reportsErrorsInsteadOfCrashing() {
         assertEquals("Error: Cannot divide by zero", app.evaluate("1 / 0"));
         assertEquals("Error: not a number", app.evaluate("a + 1"));
         assertEquals("Error: Unknown operator: %", app.evaluate("1 % 2"));
         assertTrue(app.evaluate("1 +").startsWith("Error: expected"));
+        assertTrue(app.evaluate("1+").startsWith("Error: expected"));
+        assertTrue(app.evaluate("1+2+3").startsWith("Error: expected"));
     }
 
     @Test
