@@ -34,6 +34,17 @@ class CalculatorAppTest {
     }
 
     @Test
+    void evaluatesRemainderAndPower() {
+        assertEquals("1", app.evaluate("7 % 3"));
+        assertEquals("-1", app.evaluate("-7%3"));
+        assertEquals("1024", app.evaluate("2 ^ 10"));
+        assertEquals("0.5", app.evaluate("2^-1"));
+        assertEquals("Error: Cannot divide by zero", app.evaluate("5 % 0"));
+        assertEquals("Error: Result is undefined", app.evaluate("-8 ^ 0.5"));
+        assertEquals("Error: Result is too large", app.evaluate("10^400"));
+    }
+
+    @Test
     void rejectsNumbersThatAreNotPlainDecimals() {
         assertEquals("Error: not a number", app.evaluate("NaN + 1"));
         assertEquals("Error: not a number", app.evaluate("Infinity - 1"));
@@ -45,7 +56,7 @@ class CalculatorAppTest {
     void reportsErrorsInsteadOfCrashing() {
         assertEquals("Error: Cannot divide by zero", app.evaluate("1 / 0"));
         assertEquals("Error: not a number", app.evaluate("a + 1"));
-        assertEquals("Error: Unknown operator: %", app.evaluate("1 % 2"));
+        assertEquals("Error: Unknown operator: &", app.evaluate("1 & 2"));
         assertTrue(app.evaluate("1 +").startsWith("Error: expected"));
         assertTrue(app.evaluate("1+").startsWith("Error: expected"));
         assertTrue(app.evaluate("1+2+3").startsWith("Error: expected"));
