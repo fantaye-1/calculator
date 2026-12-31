@@ -19,7 +19,7 @@ public class CalculatorApp {
 
     /** "number operator number" with or without spaces, e.g. {@code 3+4} or {@code -2*-3}. */
     private static final Pattern EXPRESSION =
-            Pattern.compile("(" + NUMBER + ")\\s*([-+*/x])\\s*(" + NUMBER + ")");
+            Pattern.compile("(" + NUMBER + ")\\s*([-+*/x%^])\\s*(" + NUMBER + ")");
 
     private final Calculator calculator = new Calculator();
 
@@ -28,7 +28,7 @@ public class CalculatorApp {
     }
 
     void run(Reader input, PrintStream out) throws IOException {
-        out.println("Enter an expression like: 3 + 4   (operators: + - * x /, 'quit' to exit)");
+        out.println("Enter an expression like: 3 + 4   (operators: + - * x / % ^, 'quit' to exit)");
         BufferedReader reader = new BufferedReader(input);
         String line;
         while ((line = reader.readLine()) != null) {

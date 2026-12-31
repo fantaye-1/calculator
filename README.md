@@ -1,6 +1,6 @@
 # calculator
 
-A simple command-line calculator in Java that can add, subtract, multiply and divide numbers.
+A simple command-line calculator in Java that can add, subtract, multiply, divide, take remainders and raise to powers.
 
 ## Requirements
 
@@ -29,12 +29,19 @@ Type one expression per line. Spaces around the operator are optional:
 2.5
 -2*-3
 6
+7 % 3
+1
+2 ^ 10
+1024
 1 / 0
 Error: Cannot divide by zero
+10 ^ 400
+Error: Result is too large
 quit
 ```
 
-Supported operators: `+`, `-`, `*` (or `x`), `/`.
+Supported operators: `+`, `-`, `*` (or `x`), `/`, `%` (remainder, with the sign of the left number) and `^` (power).
+Results that are undefined (such as `-8 ^ 0.5`) or too large to represent are reported as errors.
 
 ## Project layout
 
